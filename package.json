@@ -30,6 +30,9 @@
     },
     "@vercel/nft": {
       "glob": "^14.0.2"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.3"
     }
   }
 }
