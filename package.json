@@ -10,10 +10,10 @@
     "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.3.0",
+    "@anthropic-ai/sdk": "^1.14.0",
     "@astrojs/vercel": "^11",
     "@tailwindcss/vite": "^4",
-    "astro": "^7",
+    "astro": "^7.4.13",
     "tailwindcss": "^4",
     "zod": "^4"
   },
@@ -24,6 +24,15 @@
   "overrides": {
     "@vercel/cli-config": {
       "zod": "$zod"
+    },
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "@vercel/nft": {
+      "glob": "^14.0.2"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.3"
     }
   }
 }
