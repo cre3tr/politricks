@@ -1124,3 +1124,13 @@ The learner sent `finance_act_2026_reference_alignment.md`, a clause-by-clause c
 - **Output unchanged:** `.vercel/output` held 955 files under both lockfiles, and every file hashed the same except `_functions/entry.mjs` (and its copy under `_render.func`). With UUIDs normalised, its diff was the manifest's random `key` and `process.env._` (`npx` against `npm`, because the old-lock copy was built with `npx astro build`). So nft traced exactly the same files with glob 14.
 - **Gates, all exit 0, before and after** (local Node 22.23.4; CI uses 24): all 13 self-tests (lint 43, review 66, generate 109, intake 54, verify 24, export 11, civic 81, constitution 30, extract 34, ocr 42, compare 66, review sheet 37; 0 failed in each), `check-api.mjs` 19 passed, `npm run build` (`astro check`: 0 errors), `check-build` 0 FAIL for all five bills (123, 15, 11, 53, 147 PASS), `lint` 5 bills / 507 texts / 0 findings.
 - **Done when merged:** Dependabot reads only `main`, so #42 and #43 close after merge and a rescan. Alert #1 stays open, as recorded on 2026-10-26.
+
+### OpenTimestamps: scoped, decided, spike part 1, 2026-11-04
+- **Why:** the first cloud session (2026-11-03) was BLOCKED on stamping: its network allowlist refused every calendar host. Ian asked for the GitHub-runner version to be scoped. Scope: `devpost/ots-scope.md` (draft PR 15), cold-reviewed independently, with its checked findings folded in.
+- **Decided (Ian, all five recommendations):** show the Bitcoin block number with a link, no date; spike locally; a separate daily `stamp.yml` on a long-lived `auto/timestamps` branch, so pending proofs don't stall behind the weekly review PR; the constitution later; accept the library.
+- **Spike part 1 (Windows, Python 3.14.3), `devpost/ots-spike/`:**
+  - `opentimestamps-client` 0.8.0's `ots` CLI crashes on import on Windows: `python-bitcoinlib` loads OpenSSL through `ctypes` and gets `TypeError: LoadLibrary() argument 1 must be str, not None`. The library `opentimestamps` 0.5.0 works without it, so the build uses the library.
+  - `spike_stamp.py` stamped `sources/finance-act-2026/act.pdf`: 4 of 4 calendars answered; an 875-byte pending proof.
+  - `spike_check.py`: the proof's digest equals the PDF's SHA-256 (`809ed38b…19af`, the value on the page); a one-byte-flipped copy does not match (the control).
+  - The stamp went to the pool hosts; the proof names four other backend calendars (alice, bob, catallaxy, finney), and `spike_upgrade.py` must reach those. Run straight after, all 4 answered "Pending confirmation in Bitcoin blockchain" and the proof stayed byte-identical.
+- **Next:** from 2026-11-05, run the upgrade (command in `ots-scope.md` §2.1) until it names a block, then check the proof on opentimestamps.org.
