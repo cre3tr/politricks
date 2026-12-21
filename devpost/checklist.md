@@ -1126,7 +1126,7 @@ The learner sent `finance_act_2026_reference_alignment.md`, a clause-by-clause c
 - **Done when merged:** Dependabot reads only `main`, so #42 and #43 close after merge and a rescan. Alert #1 stays open, as recorded on 2026-10-26.
 
 ### OpenTimestamps: scoped, decided, spike part 1, 2026-11-04
-- **Why:** the first cloud session (2026-11-03, $3 of Ian's $100 credits) was BLOCKED on stamping: its network allowlist refused every calendar host. Ian asked for the GitHub-runner version to be scoped. Scope: `devpost/ots-scope.md` (draft PR 15), cold-reviewed by an independent Sonnet reviewer, whose checked findings are folded in.
+- **Why:** the first cloud session (2026-11-03) was BLOCKED on stamping: its network allowlist refused every calendar host. Ian asked for the GitHub-runner version to be scoped. Scope: `devpost/ots-scope.md` (draft PR 15), cold-reviewed independently, with its checked findings folded in.
 - **Decided (Ian, all five recommendations):** show the Bitcoin block number with a link, no date; spike locally; a separate daily `stamp.yml` on a long-lived `auto/timestamps` branch, so pending proofs don't stall behind the weekly review PR; the constitution later; accept the library.
 - **Spike part 1 (Windows, Python 3.14.3), `devpost/ots-spike/`:**
   - `opentimestamps-client` 0.8.0's `ots` CLI crashes on import on Windows: `python-bitcoinlib` loads OpenSSL through `ctypes` and gets `TypeError: LoadLibrary() argument 1 must be str, not None`. The library `opentimestamps` 0.5.0 works without it, so the build uses the library.

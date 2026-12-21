@@ -12,9 +12,8 @@ same day (§2.1); part 2 waits on Bitcoin. Nothing in the pipeline, workflow or 
    (§2.5), then the backfill (§2.6).
 **Why it exists:** the first cloud session (2026-11-03) was BLOCKED on this. Its container's network
 allowlist refused every calendar host. The session suggested running stamping on GitHub's runners,
-and Ian asked for that bigger build to be scoped. Budget: the PoliTricks line has about $17 of its
-$20 left (`haven-ea/decisions/log.md`, 2026-11-03 and 2026-11-04).
-**Reviewed:** an independent Sonnet cold review read this plan against the code on 2026-11-04. Its
+and Ian asked for that bigger build to be scoped.
+**Reviewed:** an independent cold review read this plan against the code on 2026-11-04. Its
 findings, with their citations checked, are folded in below and marked *(review)*.
 
 ## 1. What it adds, and what it does not prove
@@ -166,7 +165,7 @@ block a merge, and running a Bitcoin node.
 | A public calendar goes away before a proof is upgraded | low | that proof restamps; nothing false shown | daily upgrade on the timestamps branch |
 | The explorer linked for a block disappears | low | a dead link; the proof still stands | link only |
 | New dependency (`opentimestamps`, `python-bitcoinlib`, `pycryptodomex`) | low | supply chain | pinned in `uv.lock`, reviewed like any dependency |
-| Cost | low | about $6–10 of the $17 left, at the one measured $3 a session `[LOW]` | spike first; stop past $10 |
+| Cost | low | small, within the project's budget `[LOW]` | spike first; stop if it runs over |
 
 ## 5. Decisions
 
