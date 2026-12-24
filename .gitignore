@@ -23,3 +23,6 @@ src/data/bills/*.lock
 
 # Review sheets (`politricks export`): a working copy, the bill JSON is the record
 exports/
+
+# Audit and review output lives outside this repo
+AUDIT-*.md

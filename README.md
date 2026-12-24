@@ -1,5 +1,12 @@
 # PoliTricks
 
+> **Status: demo, no further development planned.** PoliTricks was built for
+> the Devpost Build With AI Basics hackathon (October 2026) to show that
+> legislation doesn't have to confuse or intimidate citizens: a bill can be
+> explained plainly, in English, Kiswahili and Sheng, beside the official
+> text it explains. It's kept online as a portfolio piece. Bills here may be
+> out of date; check official sources before acting.
+
 Kenyan bills explained in English, Kiswahili and Sheng, each explanation
 sitting beside the official legal text it explains. The legal text is copied
 word for word from the official PDF, and that PDF's SHA-256 fingerprint is on
