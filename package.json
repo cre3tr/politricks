@@ -10,10 +10,10 @@
     "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@astrojs/vercel": "^11",
     "@tailwindcss/vite": "^4",
-    "astro": "^7.4.13",
+    "astro": "^7.5.4",
     "tailwindcss": "^4",
     "zod": "^4"
   },
